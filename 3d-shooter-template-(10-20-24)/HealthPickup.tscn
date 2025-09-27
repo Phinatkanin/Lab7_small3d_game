@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://cxf80o2mr1ykg"]
+
+[ext_resource type="Texture2D" uid="uid://pnjp17e6yt5h" path="res://Textures/Health.png" id="1_btgir"]
+[ext_resource type="Script" uid="uid://cm3e2hog1cxq7" path="res://HealthPickupScript.gd" id="2_6pyle"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ovi74"]
+radius = 1.04389
+
+[node name="HealthPickup" type="Sprite3D"]
+billboard = 1
+texture = ExtResource("1_btgir")
+script = ExtResource("2_6pyle")
+
+[node name="HealthText" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.461013, 0)
+billboard = 1
+text = "Health Pickup"
+
+[node name="HealthPickupArea" type="Area3D" parent="."]
+
+[node name="HealthCollider" type="CollisionShape3D" parent="HealthPickupArea"]
+shape = SubResource("SphereShape3D_ovi74")
+
+[connection signal="body_entered" from="HealthPickupArea" to="." method="_on_health_pickup_area_body_entered"]
